@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stopwatch</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script defer src="script.js"></script>
+    <meta name="description" content="A simple, accessible stopwatch with lap tracking.">
+</head>
+<body>
+    <main class="container" role="main">
+        <header class="topbar">
+            <h1 class="app-title">Stopwatch</h1>
+            <div class="actions">
+                <button id="theme-toggle" class="btn subtle" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+            </div>
+        </header>
+
+        <section class="display glass" aria-live="polite" aria-atomic="true">
+            <div class="ring">
+                <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="ring-bg" cx="60" cy="60" r="54" />
+                    <circle class="ring-fg" cx="60" cy="60" r="54" stroke-dasharray="339.292" stroke-dashoffset="339.292" />
+                </svg>
+                <div class="time" id="time-display" title="Elapsed time">00:00.00</div>
+            </div>
+        </section>
+
+        <section class="controls" aria-label="Stopwatch controls">
+            <button id="start-pause" class="btn primary" aria-pressed="false">Start</button>
+            <button id="lap" class="btn" disabled>Lap</button>
+            <button id="reset" class="btn" disabled>Reset</button>
+        </section>
+
+        <section class="stats glass" aria-label="Lap statistics">
+            <div class="stat"><span class="label">Fastest</span><span id="stat-fast" class="value">—</span></div>
+            <div class="stat"><span class="label">Slowest</span><span id="stat-slow" class="value">—</span></div>
+            <div class="stat"><span class="label">Average</span><span id="stat-avg" class="value">—</span></div>
+        </section>
+
+        <section class="laps glass" aria-label="Lap times">
+            <header class="laps-header">
+                <h2>Laps</h2>
+                <div class="laps-actions">
+                    <button id="export-laps" class="btn subtle" disabled>Copy</button>
+                    <button id="clear-laps" class="btn subtle" disabled>Clear</button>
+                </div>
+            </header>
+            <ol id="laps-list" class="laps-list" aria-live="polite"></ol>
+        </section>
+
+        <footer class="footer">
+            <small>Built with HTML, CSS, and JavaScript.</small>
+        </footer>
+    </main>
+</body>
+</html>
+
+
